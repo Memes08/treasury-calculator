@@ -227,6 +227,42 @@ export class DbStorage implements IStorage {
 
     await this.db.insert(dailyInterestLogs).values(dailyLogsValues);
 
+    // Seed monthly interest summaries for the last 3 months
+    const monthlySummariesValues: any[] = [];
+    const currentDate = new Date();
+    
+    for (const account of insertedAccounts) {
+      const rate = account.accountType === "savings" ? 3.50 : account.accountType === "current" ? 1.25 : 5.00;
+      const balance = parseFloat(account.balance);
+      
+      for (let i = 0; i < 3; i++) {
+        const month = currentDate.getMonth() - i;
+        const year = currentDate.getFullYear();
+        const adjustedMonth = month < 0 ? 12 + month : month;
+        const adjustedYear = month < 0 ? year - 1 : year;
+        
+        // Calculate monthly interest (30 days average)
+        const monthlyInterest = (balance * rate / 100) * (30 / 365);
+        const taxRate = 0.10; // 10% tax
+        const taxDeducted = monthlyInterest * taxRate;
+        const netCredited = monthlyInterest - taxDeducted;
+        
+        const creditedDate = new Date(adjustedYear, adjustedMonth, 28);
+        
+        monthlySummariesValues.push({
+          accountId: account.id,
+          month: adjustedMonth + 1, // 1-indexed
+          year: adjustedYear,
+          totalInterestEarned: monthlyInterest.toFixed(2),
+          taxDeducted: taxDeducted.toFixed(2),
+          netInterestCredited: netCredited.toFixed(2),
+          creditedDate,
+        });
+      }
+    }
+
+    await this.db.insert(monthlyInterestSummaries).values(monthlySummariesValues);
+
     console.log("Database seeded successfully");
   }
 
