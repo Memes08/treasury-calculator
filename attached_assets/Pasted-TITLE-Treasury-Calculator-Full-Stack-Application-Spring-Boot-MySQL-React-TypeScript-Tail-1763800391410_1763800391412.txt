@@ -1,0 +1,301 @@
+TITLE: Treasury Calculator — Full-Stack Application (Spring Boot + MySQL + React + TypeScript + TailwindCSS + React Query + Axios + Premium UI)
+
+YOU MUST GENERATE THE COMPLETE PROJECT WITH THE FOLLOWING REQUIREMENTS
+🎨 PART 1: FRONTEND — ULTRA MODERN, PREMIUM UI
+
+Build a fully professional fintech UI, inspired by Stripe, Revolut, and Apple design.
+
+Technology
+
+React
+
+TypeScript
+
+Vite
+
+TailwindCSS
+
+shadcn/ui
+
+framer-motion
+
+lucide-react icons
+
+React Router
+
+React Query
+
+Axios
+
+Recharts or Chart.js
+
+Visual Style Requirements
+
+This is VERY IMPORTANT — FOLLOW EXACTLY:
+
+Glassmorphism panels
+
+Animated gradients
+
+Smooth drop shadows
+
+Floating sidebar
+
+Rounded corners (large radius)
+
+Subtle neon accents
+
+Smooth page transitions
+
+Animated charts
+
+Dark + Light themes (toggle + persistent)
+
+Skeleton loaders
+
+Toast notifications
+
+Modal animations
+
+Responsive for all screen sizes
+
+Frontend Pages Required
+
+Login Page
+
+Full-screen gradient background
+
+Glass card
+
+Framer motion animations
+
+Register Page
+
+Similar gradient/glass theme
+
+User Dashboard
+
+"Current Balance" card (animated)
+
+"Interest Earned Today" card
+
+Graph: Daily interest chart
+
+Monthly progress radial chart
+
+Recent transactions list
+
+Admin Dashboard
+
+Summary analytics cards
+
+User accounts table
+
+Add/Edit account modal
+
+Interest rates management grid
+
+Button to trigger daily calc + month-end credit
+
+Interest Rate Manager
+
+Table
+
+Add/Edit/Delete modal
+
+Account Details Page
+
+User info
+
+Current balance
+
+Daily interest earned
+
+Transaction list
+
+Reports Page
+
+Tabs: Monthly / Quarterly / Overdue
+
+Date range picker
+
+Graph + table
+
+Export CSV/PDF buttons
+
+Email Notifications Preview Page
+
+Display responsive HTML templates
+
+Reusable UI Components
+
+Sidebar
+
+Topbar
+
+ChartCard
+
+Table
+
+Modal
+
+Card
+
+Theme toggle
+
+Toast system
+
+Loading skeleton
+
+ProtectedRoute wrapper
+
+Project Structure
+frontend/
+  src/
+    pages/
+    components/
+    api/
+    queries/
+    hooks/
+    styles/
+    assets/
+  tailwind.config.js
+  vite.config.ts
+  package.json
+
+🔌 PART 2: BACKEND INTEGRATION (FRONTEND MUST CALL THESE)
+
+Use React Query + Axios with typed hooks for the following API endpoints:
+
+Auth APIs
+
+POST /auth/login
+
+POST /auth/register
+
+User/Account APIs
+
+GET /accounts
+
+GET /accounts/{id}
+
+GET /accounts/{id}/transactions
+
+Interest APIs
+
+GET /interest/daily
+
+POST /interest/daily-calc
+
+POST /interest/month-end-credit
+
+Interest Rate APIs
+
+GET /admin/interest-rates
+
+POST /admin/interest-rates
+
+PUT /admin/interest-rates/{id}
+
+DELETE /admin/interest-rates/{id}
+
+Reports APIs
+
+GET /reports?type=monthly|quarterly|overdue
+
+GET /reports/export?format=csv|pdf&type=...
+
+Axios must include:
+
+Base URL from .env
+
+Interceptors for token injection
+
+Error handling
+
+React Query must have:
+
+Typed data interfaces
+
+useLogin, useRegister
+
+useAccounts
+
+useInterestRates
+
+useReports
+
+useDailyCalculationTrigger
+
+useMonthEndCreditTrigger
+
+📄 PART 3: FLYWAY-FRIENDLY API CONTRACT (FRONTEND MUST GENERATE DTO TYPES)
+
+Create TypeScript interfaces to match backend structure:
+
+UserDTO
+AccountDTO
+InterestRateDTO
+DailyInterestLogDTO
+MonthlyInterestSummaryDTO
+ReportDTO
+AuthResponseDTO
+
+📨 PART 4: RESPONSIVE HTML EMAIL TEMPLATES
+
+Generate 2 fully responsive, inline-CSS email templates:
+
+Account Created Email
+
+Welcome message
+
+Username, temporary password
+
+Clean premium design
+
+Monthly Interest Credit Email
+
+Interest amount
+
+Tax deducted
+
+New balance
+
+Use modern gradient header and simple financial styling.
+
+📊 PART 5: CSV + PDF EXPORT UTILITIES
+
+Create reusable frontend utilities:
+
+csv-utils.ts → generate & download CSV
+
+pdf-utils.ts → generate simple PDF (client-side fallback)
+
+🛠️ PART 6: LOCAL DEVELOPMENT — FULLY OFFLINE
+
+Provide:
+
+README.md with instructions
+
+.env.example for frontend
+
+Scripts:
+
+npm install
+
+npm run dev
+
+Must run fully locally after git clone (no cloud databases).
+
+🧩 PART 7: WHAT YOU MUST RETURN
+
+Replit must generate:
+
+✔ Complete frontend codebase
+✔ Multi-file project (React + TS + Tailwind + shadcn + motion)
+✔ All pages, components, hooks, API files
+✔ Email templates
+✔ CSV/PDF utilities
+✔ Fully modern, polished UI
+✔ Ready-to-run instructions
+🏁 END OF PROMPT
