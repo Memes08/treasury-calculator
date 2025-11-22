@@ -82,25 +82,54 @@ A premium full-stack financial management platform with real-time interest calcu
 
 ### Installation
 
-1. **Clone the repository**
-   \`\`\`bash
+1. **Clone/Download the repository**
+   ```bash
    git clone <repository-url>
    cd treasury-calculator
-   \`\`\`
+   ```
 
 2. **Install dependencies**
-   \`\`\`bash
+   ```bash
    npm install
-   \`\`\`
+   ```
 
-3. **Start the application**
-   \`\`\`bash
+3. **Set up Database** (Choose one option)
+
+   **Option A: Free Cloud Database (Recommended - Zero Local Setup)**
+   - Go to [Neon.tech](https://neon.tech) and create a free account
+   - Create a new project
+   - Copy the connection string
+   - Create a `.env` file in the project root:
+     ```env
+     DATABASE_URL=postgresql://user:pass@host/dbname
+     ```
+
+   **Option B: Local PostgreSQL**
+   - Install PostgreSQL on your machine
+   - Create a database: `createdb treasury_calculator`
+   - Create a `.env` file:
+     ```env
+     DATABASE_URL=postgresql://localhost/treasury_calculator
+     ```
+
+4. **Push Database Schema**
+   ```bash
+   npm run db:push
+   ```
+   This creates all the necessary tables.
+
+5. **Start the application**
+   ```bash
    npm run dev
-   \`\`\`
+   ```
 
    The application will start on [http://localhost:5000](http://localhost:5000)
 
-That's it! The application will automatically create and seed a PostgreSQL database with demo data on first run.
+6. **Login with demo credentials**
+   - User: `user1` / `password123`
+   - Admin: `admin` / `admin123`
+
+That's it! The application will automatically seed demo data on first run.
 
 ## Demo Credentials
 
@@ -227,28 +256,59 @@ At month-end, the system:
 
 ### Environment Variables
 
-The application works out of the box without any environment configuration. For production deployment, you can optionally configure:
+Create a `.env` file in the project root (see `.env.example`):
 
-- \`SESSION_SECRET\` - JWT signing secret (auto-generated if not provided)
-- \`VITE_API_URL\` - API base URL (defaults to same origin)
+**Required:**
+- `DATABASE_URL` - PostgreSQL connection string
+
+**Optional:**
+- `SESSION_SECRET` - JWT signing secret (auto-generated if not provided)
+- `VITE_API_URL` - API base URL (defaults to same origin)
+
+Example `.env`:
+```env
+DATABASE_URL=postgresql://user:password@host:5432/dbname
+SESSION_SECRET=your-random-secret-key-change-in-production
+```
+
+## Running Locally (Completely Independent)
+
+**Yes!** The application is 100% self-contained and runs perfectly on your local machine:
+
+### What You Need
+1. Node.js 20+ installed
+2. A PostgreSQL database (free options below)
+
+### Setup Steps
+1. Download/clone the code
+2. Run `npm install`
+3. Get a free database:
+   - **Neon** (https://neon.tech) - Free PostgreSQL, zero config
+   - **Supabase** (https://supabase.com) - Free tier available
+   - **Local PostgreSQL** - Install on your machine
+4. Add DATABASE_URL to `.env` file
+5. Run `npm run db:push` (creates tables)
+6. Run `npm run dev` (starts app on localhost:5000)
+
+That's it! Everything runs on your machine - no Replit dependency.
 
 ## Production Deployment
 
-The application is designed to be deployed easily:
+The application can be deployed to any platform:
 
-1. **Build the application**
-   \`\`\`bash
-   npm run build
-   \`\`\`
+1. **Replit** (Easiest)
+   - Click "Publish" button
+   - Automatic HTTPS and database
 
-2. **Deploy to Replit** (Recommended)
-   - Click the "Publish" button in Replit
-   - The app will be automatically deployed with HTTPS
+2. **Vercel/Netlify/Railway**
+   - Connect your Git repository
+   - Add DATABASE_URL environment variable
+   - Deploy!
 
-3. **Deploy to other platforms**
-   - Vercel, Netlify, Railway, or any Node.js hosting
-   - Ensure Node.js 20+ is available
-   - Run \`npm run build\` and serve the dist folder
+3. **Any Node.js Hosting**
+   - Run `npm run build`
+   - Serve the dist folder
+   - Ensure DATABASE_URL is set
 
 ## Database Management
 
