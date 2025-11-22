@@ -77,7 +77,7 @@ export default function Login() {
           </div>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 relative z-10">
               <FormField
                 control={form.control}
                 name="username"
@@ -88,7 +88,7 @@ export default function Login() {
                       <Input
                         {...field}
                         placeholder="Enter your username"
-                        className="h-12 bg-white/50 dark:bg-white/5 border-white/20 dark:border-white/10 focus:border-primary"
+                        className="h-12 bg-white/50 dark:bg-white/5 border-white/20 dark:border-white/10 focus:border-primary relative z-10"
                         data-testid="input-username"
                       />
                     </FormControl>
@@ -108,7 +108,7 @@ export default function Login() {
                         {...field}
                         type="password"
                         placeholder="Enter your password"
-                        className="h-12 bg-white/50 dark:bg-white/5 border-white/20 dark:border-white/10 focus:border-primary"
+                        className="h-12 bg-white/50 dark:bg-white/5 border-white/20 dark:border-white/10 focus:border-primary relative z-10"
                         data-testid="input-password"
                       />
                     </FormControl>
@@ -119,7 +119,7 @@ export default function Login() {
 
               <Button
                 type="submit"
-                className="w-full h-12 text-base font-semibold"
+                className="w-full h-12 text-base font-semibold relative z-10"
                 disabled={isLoading}
                 data-testid="button-login"
               >
