@@ -9,13 +9,22 @@ A premium full-stack financial management platform with real-time interest calcu
 - **Dark/Light Themes**: Seamless theme switching with persistent preferences
 - **Framer Motion Animations**: Smooth page transitions and micro-interactions
 - **Fully Responsive**: Optimized for desktop, tablet, and mobile devices
-- **Interactive Charts**: Real-time data visualization with Recharts
+- **Interactive Charts**: Real-time data visualization with Chart.js and Recharts
+- **Balance Trend Charts**: Visualize balance changes over time with animated line charts
+- **Spending Categories**: Interactive doughnut charts showing expense breakdown
+- **Confetti Celebrations**: Delightful success animations for achievements
+- **Premium Toast Notifications**: Beautiful toast notifications for user feedback
 
 ### 👤 User Features
 - **Dashboard**: View current balance, daily interest earned, and monthly totals
 - **Interactive Charts**: Daily interest trends and account distribution
-- **Transaction History**: Complete transaction log with filtering and search
-- **Account Details**: Comprehensive account information and metrics
+- **Transaction History**: Complete transaction log with advanced filtering and search
+- **Account Details**: Comprehensive account information with premium visualizations
+  - Balance trend line chart (7-day history)
+  - Spending categories doughnut chart
+  - Real-time transaction search
+  - Transaction type filtering (All/Credit/Debit)
+  - **PDF Export**: Download account statements with one click
 - **Reports**: Monthly, quarterly, and overdue reports with CSV export
 
 ### 👨‍💼 Admin Features
@@ -49,9 +58,13 @@ A premium full-stack financial management platform with real-time interest calcu
 - **Framer Motion** for animations
 - **React Query (TanStack Query)** for data fetching
 - **Axios** for HTTP requests
-- **Recharts** for data visualization
+- **Chart.js & react-chartjs-2** for interactive charts
+- **Recharts** for additional data visualization
 - **Wouter** for routing
 - **date-fns** for date manipulation
+- **html2canvas & jsPDF** for PDF export
+- **react-confetti** for celebration animations
+- **react-hot-toast** for toast notifications
 
 ### Backend
 - **Express.js** with TypeScript
@@ -199,7 +212,9 @@ At month-end, the system:
 - **Quarterly Reports**: Aggregated quarterly performance
 - **Overdue Reports**: Accounts requiring attention
 - **CSV Export**: Download reports in CSV format
-- **PDF Export**: Available in production (placeholder in demo)
+- **PDF Export**: Generate beautiful PDF account statements with one click
+- **Interactive Charts**: Visualize trends with animated line and doughnut charts
+- **Advanced Filtering**: Search and filter transactions by type (credit/debit) and description
 
 ## Development
 

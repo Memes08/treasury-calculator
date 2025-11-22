@@ -137,6 +137,17 @@ export class MemStorage implements IStorage {
     const accounts = [
       {
         id: randomUUID(),
+        userId: adminId,
+        accountNumber: "ACC000001",
+        accountType: "savings",
+        balance: "150000.00",
+        currency: "USD",
+        status: "active",
+        openedDate: "2022-01-01",
+        createdAt: new Date(),
+      },
+      {
+        id: randomUUID(),
         userId: user1Id,
         accountNumber: "ACC001001",
         accountType: "savings",
@@ -377,6 +388,8 @@ export class MemStorage implements IStorage {
       ...insertAccount,
       id,
       balance: "0.00",
+      currency: "USD",
+      status: "active",
       createdAt: new Date(),
     };
     this.accounts.set(id, account);
@@ -413,6 +426,7 @@ export class MemStorage implements IStorage {
     const transaction: Transaction = {
       ...insertTransaction,
       id,
+      date: new Date(),
       status: "completed",
       createdAt: new Date(),
     };
@@ -436,6 +450,7 @@ export class MemStorage implements IStorage {
     const rate: InterestRate = {
       ...insertRate,
       id,
+      effectiveTo: null,
       isActive: 1,
       createdAt: new Date(),
     };

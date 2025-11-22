@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { GlassCard } from "@/components/glass-card";
-import { Mail, DollarSign } from "lucide-react";
+import { Mail, DollarSign, Sparkles } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 
 const accountCreatedTemplate = `
 <!DOCTYPE html>
@@ -18,8 +19,8 @@ const accountCreatedTemplate = `
         <table width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
           <tr>
             <td style="padding: 40px 40px 30px; text-align: center;">
-              <div style="width: 64px; height: 64px; background: rgba(255,255,255,0.2); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
-                <span style="font-size: 32px;">💰</span>
+              <div style="width: 64px; height: 64px; background: rgba(255,255,255,0.2); border-radius: 16px; display: inline-block; margin-bottom: 20px; padding: 16px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>
               </div>
               <h1 style="margin: 0; color: #ffffff; font-size: 32px; font-weight: 700;">Welcome to Treasury Calculator</h1>
               <p style="margin: 10px 0 0; color: rgba(255,255,255,0.9); font-size: 16px;">Your account has been created successfully</p>
@@ -99,8 +100,8 @@ const monthlyInterestTemplate = `
         <table width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
           <tr>
             <td style="padding: 40px 40px 30px; text-align: center;">
-              <div style="width: 64px; height: 64px; background: rgba(255,255,255,0.2); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
-                <span style="font-size: 32px;">📊</span>
+              <div style="width: 64px; height: 64px; background: rgba(255,255,255,0.2); border-radius: 16px; display: inline-block; margin-bottom: 20px; padding: 16px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
               </div>
               <h1 style="margin: 0; color: #ffffff; font-size: 32px; font-weight: 700;">Monthly Interest Credit</h1>
               <p style="margin: 10px 0 0; color: rgba(255,255,255,0.9); font-size: 16px;">January 2024</p>
@@ -197,17 +198,32 @@ export default function EmailTemplates() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-          <Mail className="h-7 w-7 text-primary" />
-          Email Templates Preview
-        </h2>
+        <div className="flex items-center gap-4 mb-6">
+          <div className="p-3 rounded-xl bg-primary/10">
+            <Mail className="h-7 w-7 text-primary" data-testid="icon-mail" />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold">Email Templates Preview</h2>
+            <p className="text-sm text-muted-foreground">Beautiful, responsive email templates for your users</p>
+          </div>
+        </div>
 
         <Tabs defaultValue="account-created" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 bg-muted/20">
-            <TabsTrigger value="account-created" data-testid="tab-account-created">
+          <TabsList className="grid w-full grid-cols-2 bg-muted/20 p-1">
+            <TabsTrigger 
+              value="account-created" 
+              data-testid="tab-account-created"
+              className="data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <Sparkles className="h-4 w-4 mr-2" />
               Account Created
             </TabsTrigger>
-            <TabsTrigger value="monthly-interest" data-testid="tab-monthly-interest">
+            <TabsTrigger 
+              value="monthly-interest" 
+              data-testid="tab-monthly-interest"
+              className="data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <DollarSign className="h-4 w-4 mr-2" />
               Monthly Interest
             </TabsTrigger>
           </TabsList>
@@ -215,18 +231,19 @@ export default function EmailTemplates() {
           <TabsContent value="account-created">
             <GlassCard gradient>
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-2">
                   <h3 className="text-lg font-semibold">Welcome Email Template</h3>
                   <Badge variant="secondary">Responsive HTML</Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Sent when a new account is created with username and temporary password.
                 </p>
-                <div className="border border-border rounded-xl overflow-hidden">
+                <div className="border border-border rounded-xl overflow-hidden shadow-xl" data-testid="preview-account-created">
                   <iframe
                     srcDoc={accountCreatedTemplate}
                     className="w-full h-[600px] bg-white"
                     title="Account Created Email"
+                    data-testid="iframe-account-created"
                   />
                 </div>
               </div>
@@ -236,18 +253,19 @@ export default function EmailTemplates() {
           <TabsContent value="monthly-interest">
             <GlassCard gradient>
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-2">
                   <h3 className="text-lg font-semibold">Monthly Interest Statement</h3>
                   <Badge variant="secondary">Responsive HTML</Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Sent at month-end with interest earned, tax deducted, and new balance.
                 </p>
-                <div className="border border-border rounded-xl overflow-hidden">
+                <div className="border border-border rounded-xl overflow-hidden shadow-xl" data-testid="preview-monthly-interest">
                   <iframe
                     srcDoc={monthlyInterestTemplate}
                     className="w-full h-[600px] bg-white"
                     title="Monthly Interest Email"
+                    data-testid="iframe-monthly-interest"
                   />
                 </div>
               </div>
