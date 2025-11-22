@@ -50,27 +50,30 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-primary/10 dark:from-primary/10 dark:via-background dark:to-primary/5" />
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItMnptMC0ydjJoLTJ2LTJ6bTAtMnYyaC0ydi0yem0wLTJ2MmgtMnYtMnptMC0ydjJoLTJ2LTJ6bTAtMnYyaC0ydi0yem0wLTJ2MmgtMnYtMnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-40" />
-
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="relative w-full max-w-md"
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="relative w-full max-w-md z-10"
       >
-        <div className="backdrop-blur-2xl bg-white/80 dark:bg-white/5 rounded-3xl shadow-2xl border border-white/20 dark:border-white/10 p-8">
-          <div className="flex flex-col items-center mb-8">
+        <div className="backdrop-blur-2xl bg-gradient-to-br from-white/90 via-white/85 to-white/80 dark:from-white/[0.08] dark:via-white/[0.05] dark:to-white/[0.03] rounded-3xl shadow-2xl border border-white/30 dark:border-white/10 p-8 relative overflow-hidden group hover:shadow-primary/20 dark:hover:shadow-primary/10 transition-all duration-500">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+          <div className="absolute top-0 right-0 w-40 h-40 bg-primary/10 dark:bg-primary/5 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700 delay-100" />
+          <div className="flex flex-col items-center mb-8 relative">
             <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
+              initial={{ scale: 0, rotate: -180 }}
+              animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="mb-4 p-4 rounded-2xl bg-gradient-to-br from-primary to-primary/70"
+              whileHover={{ scale: 1.1, rotate: 10 }}
+              className="mb-4 p-4 rounded-2xl bg-gradient-to-br from-primary via-primary to-purple-600 dark:from-primary dark:via-primary dark:to-purple-500 shadow-lg shadow-primary/30 dark:shadow-primary/20"
             >
               <DollarSign className="h-12 w-12 text-primary-foreground" />
             </motion.div>
-            <h1 className="text-3xl font-bold tracking-tight">Welcome Back</h1>
-            <p className="text-muted-foreground mt-2">Sign in to your account</p>
+            <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground via-primary to-purple-600 dark:from-foreground dark:via-primary dark:to-purple-400 bg-clip-text text-transparent">
+              Welcome Back
+            </h1>
+            <p className="text-muted-foreground mt-2">Sign in to your Treasury account</p>
           </div>
 
           <Form {...form}>

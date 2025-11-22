@@ -42,15 +42,17 @@ export function AppSidebar() {
   const items = user?.role === "admin" ? [...userItems, ...adminItems] : userItems;
 
   return (
-    <Sidebar className="backdrop-blur-xl bg-sidebar/95 border-r border-sidebar-border">
+    <Sidebar className="backdrop-blur-xl bg-sidebar/95 border-r border-sidebar-border shadow-lg">
       <SidebarContent>
         <div className="p-6 border-b border-sidebar-border">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary via-primary to-purple-600 dark:from-primary dark:via-primary dark:to-purple-500 flex items-center justify-center shadow-lg shadow-primary/30 dark:shadow-primary/20 hover-elevate active-elevate-2 transition-all duration-300 hover:scale-110">
               <DollarSign className="h-6 w-6 text-primary-foreground" />
             </div>
             <div>
-              <h2 className="text-lg font-bold">Treasury</h2>
+              <h2 className="text-lg font-bold bg-gradient-to-r from-foreground via-primary to-purple-600 dark:from-foreground dark:via-primary dark:to-purple-400 bg-clip-text text-transparent">
+                Treasury
+              </h2>
               <p className="text-xs text-muted-foreground">Calculator</p>
             </div>
           </div>
@@ -82,24 +84,24 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="p-6 border-t border-sidebar-border">
+      <SidebarFooter className="p-6 border-t border-sidebar-border backdrop-blur-xl bg-gradient-to-r from-sidebar/50 to-sidebar/30">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <Avatar className="h-9 w-9 border-2 border-primary/20">
-              <AvatarFallback className="bg-primary/10 text-primary text-sm font-semibold">
+            <Avatar className="h-9 w-9 border-2 border-primary/30 shadow-lg shadow-primary/20 hover-elevate active-elevate-2 transition-all duration-300 hover:scale-110">
+              <AvatarFallback className="bg-gradient-to-br from-primary/20 to-purple-500/20 text-primary text-sm font-semibold">
                 {user?.fullName?.charAt(0) || "U"}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium truncate">{user?.fullName}</p>
-              <p className="text-xs text-muted-foreground truncate">{user?.role}</p>
+              <p className="text-xs text-muted-foreground truncate capitalize">{user?.role}</p>
             </div>
           </div>
           <Button
             variant="ghost"
             size="icon"
             onClick={logout}
-            className="shrink-0"
+            className="shrink-0 hover-elevate active-elevate-2 rounded-lg"
             data-testid="button-logout"
           >
             <LogOut className="h-4 w-4" />

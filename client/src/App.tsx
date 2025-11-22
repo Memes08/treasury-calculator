@@ -19,6 +19,8 @@ import AccountDetails from "@/pages/account-details";
 import Reports from "@/pages/reports";
 import EmailTemplates from "@/pages/email-templates";
 import NotFound from "@/pages/not-found";
+import { AnimatedBackground } from "@/components/animated-background";
+import { GradientOrbs } from "@/components/gradient-orbs";
 
 function PublicRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
@@ -38,34 +40,40 @@ function AppContent() {
 
   if (!isAuthenticated) {
     return (
-      <Switch>
-        <Route path="/login">
-          <PublicRoute>
-            <Login />
-          </PublicRoute>
-        </Route>
-        <Route path="/register">
-          <PublicRoute>
-            <Register />
-          </PublicRoute>
-        </Route>
-        <Route path="/">
-          <Redirect to="/login" />
-        </Route>
-        <Route path="/:rest*">
-          <Redirect to="/login" />
-        </Route>
-      </Switch>
+      <div className="relative min-h-screen">
+        <GradientOrbs />
+        <AnimatedBackground />
+        <Switch>
+          <Route path="/login">
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          </Route>
+          <Route path="/register">
+            <PublicRoute>
+              <Register />
+            </PublicRoute>
+          </Route>
+          <Route path="/">
+            <Redirect to="/login" />
+          </Route>
+          <Route path="/:rest*">
+            <Redirect to="/login" />
+          </Route>
+        </Switch>
+      </div>
     );
   }
 
   return (
     <SidebarProvider style={sidebarStyle as React.CSSProperties}>
-      <div className="flex h-screen w-full">
+      <div className="flex h-screen w-full relative">
+        <GradientOrbs />
+        <AnimatedBackground />
         <AppSidebar />
-        <div className="flex flex-col flex-1">
+        <div className="flex flex-col flex-1 relative z-10">
           <Topbar />
-          <main className="flex-1 overflow-auto bg-background">
+          <main className="flex-1 overflow-auto bg-background/80 backdrop-blur-sm">
             <Switch>
               <Route path="/">
                 <Redirect to="/dashboard" />
