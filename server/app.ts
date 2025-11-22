@@ -89,8 +89,8 @@ export default async function runApp(
   const host = process.env.HOST || '127.0.0.1';
   server.listen({
     port,
-    host,
-    reusePort: true,
+    host: "127.0.0.1",
+    // reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
   });
