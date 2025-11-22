@@ -423,7 +423,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return {
           accountId: account.id,
           accountNumber: account.accountNumber,
-          userName: account.user.fullName,
+          userName: account.user?.fullName || "Unassigned",
           totalInterest: totalInterest.toFixed(2),
           taxDeducted: totalTax.toFixed(2),
           netCredited: netCredited.toFixed(2),
