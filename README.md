@@ -77,14 +77,15 @@ A premium full-stack financial management platform with real-time interest calcu
 ## Quick Start
 
 ### Prerequisites
-- Node.js 20+ installed
-- npm or yarn package manager
+- **Node.js 20+** installed ([Download here](https://nodejs.org/))
+- **npm** (comes with Node.js)
+- **PostgreSQL** database (free cloud option recommended)
 
-### Installation
+### 5-Minute Setup
 
-1. **Clone/Download the repository**
+1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/YOUR-USERNAME/treasury-calculator.git
    cd treasury-calculator
    ```
 
@@ -93,43 +94,51 @@ A premium full-stack financial management platform with real-time interest calcu
    npm install
    ```
 
-3. **Set up Database** (Choose one option)
+3. **Set up Database** (Choose ONE option)
 
-   **Option A: Free Cloud Database (Recommended - Zero Local Setup)**
-   - Go to [Neon.tech](https://neon.tech) and create a free account
-   - Create a new project
-   - Copy the connection string
-   - Create a `.env` file in the project root:
+   **🌟 Option A: Free Cloud Database (Recommended)**
+   - Visit [Neon.tech](https://neon.tech) → Sign up (free)
+   - Create a project → Copy the connection string
+   - Create `.env` file in project root:
      ```env
-     DATABASE_URL=postgresql://user:pass@host/dbname
+     DATABASE_URL=postgresql://username:password@host/dbname
      ```
 
-   **Option B: Local PostgreSQL**
+   **💻 Option B: Local PostgreSQL**
    - Install PostgreSQL on your machine
-   - Create a database: `createdb treasury_calculator`
-   - Create a `.env` file:
+   - Create database: `createdb treasury_calculator`
+   - Create `.env` file:
      ```env
      DATABASE_URL=postgresql://localhost/treasury_calculator
      ```
 
-4. **Push Database Schema**
+4. **Create database tables**
    ```bash
    npm run db:push
    ```
-   This creates all the necessary tables.
 
 5. **Start the application**
    ```bash
    npm run dev
    ```
 
-   The application will start on [http://localhost:5000](http://localhost:5000)
+6. **Open in browser**
+   - Navigate to [http://localhost:5000](http://localhost:5000)
+   - Login with demo credentials:
+     - User: `user1` / `password123`
+     - Admin: `admin` / `admin123`
 
-6. **Login with demo credentials**
-   - User: `user1` / `password123`
-   - Admin: `admin` / `admin123`
+✅ **Done!** The app automatically seeds demo data on first run.
 
-That's it! The application will automatically seed demo data on first run.
+---
+
+### 📖 Need More Details?
+
+See **[SETUP_GUIDE.md](./SETUP_GUIDE.md)** for:
+- Step-by-step GitHub setup
+- Detailed local installation for Windows/Mac/Linux
+- Troubleshooting common issues
+- Running on any computer
 
 ## Demo Credentials
 
