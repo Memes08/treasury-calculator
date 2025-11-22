@@ -299,25 +299,27 @@ SESSION_SECRET=your-random-secret-key-change-in-production
 5. Run `npm run db:push` (creates tables)
 6. Run `npm run dev` (starts app on localhost:5000)
 
-That's it! Everything runs on your machine - no Replit dependency.
+That's it! Everything runs on your machine - 100% self-contained and portable.
 
 ## Production Deployment
 
-The application can be deployed to any platform:
+The application can be deployed to any Node.js hosting platform:
 
-1. **Replit** (Easiest)
-   - Click "Publish" button
-   - Automatic HTTPS and database
-
-2. **Vercel/Netlify/Railway**
+1. **Vercel/Netlify/Railway** (Recommended)
    - Connect your Git repository
-   - Add DATABASE_URL environment variable
-   - Deploy!
+   - Add `DATABASE_URL` environment variable
+   - Deploy with one click
 
-3. **Any Node.js Hosting**
-   - Run `npm run build`
-   - Serve the dist folder
-   - Ensure DATABASE_URL is set
+2. **Heroku/DigitalOcean/AWS**
+   - Push your code to their platform
+   - Set `DATABASE_URL` environment variable
+   - Run `npm run build` and start the server
+
+3. **Any VPS or Cloud Server**
+   - Clone your repository
+   - Run `npm install`
+   - Set environment variables
+   - Run `npm run build` and `npm start`
 
 ## Database Management
 
@@ -339,7 +341,11 @@ npm run db:push --force
 
 ### Database Tools
 
-View and manage your database directly in the Replit interface using the Database tab.
+You can use any PostgreSQL client to view and manage your database:
+- **pgAdmin** - Full-featured database management
+- **DBeaver** - Universal database tool
+- **TablePlus** - Modern database GUI
+- **psql** - Command-line interface
 
 ## Email Templates
 

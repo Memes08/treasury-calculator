@@ -6,28 +6,13 @@ This guide will walk you through **everything** you need to put this project on 
 
 ## 📦 Part 1: Putting Your Project on GitHub
 
-### Option A: From Replit (Easiest)
+### Step 1: Create a GitHub Account (if needed)
 
-1. **Create a GitHub Account** (if you don't have one)
-   - Go to [github.com](https://github.com)
-   - Click "Sign up"
-   - Follow the steps to create your account
+1. Go to [github.com](https://github.com)
+2. Click "Sign up"
+3. Follow the steps to create your account
 
-2. **In Replit, Connect to GitHub**
-   - Click the **Version Control** icon (looks like a branch) in the left sidebar
-   - Click "Create a Git Repo"
-   - Click "Connect to GitHub"
-   - Authorize Replit to access GitHub
-   - Choose "Create new repository"
-   - Enter repository name: `treasury-calculator`
-   - Choose Public or Private
-   - Click "Create repository"
-
-3. **Push Your Code**
-   - All your code will automatically be pushed to GitHub
-   - Your repository URL will be: `https://github.com/YOUR-USERNAME/treasury-calculator`
-
-### Option B: Manual Setup (If not using Replit)
+### Step 2: Create a New Repository
 
 1. **Create New Repository on GitHub**
    - Go to [github.com/new](https://github.com/new)
@@ -37,12 +22,14 @@ This guide will walk you through **everything** you need to put this project on 
    - **DON'T** check "Initialize with README" (we already have one)
    - Click "Create repository"
 
-2. **Open Terminal in Your Project Folder**
+### Step 3: Push Your Code to GitHub
+
+1. **Open Terminal/Command Prompt in Your Project Folder**
    ```bash
    cd /path/to/treasury-calculator
    ```
 
-3. **Initialize Git and Push**
+2. **Initialize Git and Push**
    ```bash
    # Initialize git (if not already initialized)
    git init
@@ -61,9 +48,16 @@ This guide will walk you through **everything** you need to put this project on 
    git push -u origin main
    ```
 
-4. **Enter Your GitHub Credentials** when prompted
+3. **Enter Your GitHub Credentials** when prompted
 
 ✅ **Done!** Your code is now on GitHub at: `https://github.com/YOUR-USERNAME/treasury-calculator`
+
+---
+
+**Alternative:** If you're using VS Code, you can also use the built-in Git features:
+- Click the Source Control icon
+- Click "Publish to GitHub"
+- Follow the prompts
 
 ---
 
@@ -327,9 +321,9 @@ treasury-calculator/
 
 1. **Customize it**: Change colors, add features, make it yours!
 2. **Deploy it**: 
-   - **Replit**: Click "Publish" button
-   - **Vercel**: Connect GitHub repo
+   - **Vercel**: Connect GitHub repo and deploy
    - **Railway**: Deploy with one click
+   - **Netlify**: Automatic deployments from GitHub
 3. **Share it**: Send your GitHub link to friends!
 
 ---

@@ -9,3 +9,11 @@ vite.config.ts.*
 treasury.db
 treasury.db-journal
 *.log
+
+# Replit-specific files (won't be pushed to GitHub)
+.replit
+replit.nix
+replit.md
+.cache/
+.config/
+.upm/
