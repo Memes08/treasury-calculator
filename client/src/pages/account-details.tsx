@@ -75,7 +75,7 @@ export default function AccountDetails() {
 
   const filteredTransactions = useMemo(() => {
     return transactions.filter((txn) => {
-      const matchesSearch = txn.description.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesSearch = txn.description?.toLowerCase().includes(searchTerm.toLowerCase()) ?? true;
       const matchesFilter = filterType === "all" || txn.type === filterType;
       return matchesSearch && matchesFilter;
     });
@@ -115,12 +115,13 @@ export default function AccountDetails() {
     };
     
     filteredTransactions.forEach((txn) => {
-      if (txn.type === "debit") {
-        if (txn.description.toLowerCase().includes("transfer")) {
+      if (txn.type === "debit" && txn.description) {
+        const desc = txn.description.toLowerCase();
+        if (desc.includes("transfer")) {
           categories["Transfer"] += parseFloat(txn.amount);
-        } else if (txn.description.toLowerCase().includes("payment")) {
+        } else if (desc.includes("payment")) {
           categories["Payment"] += parseFloat(txn.amount);
-        } else if (txn.description.toLowerCase().includes("interest")) {
+        } else if (desc.includes("interest")) {
           categories["Interest"] += parseFloat(txn.amount);
         } else {
           categories["Other"] += parseFloat(txn.amount);

@@ -68,7 +68,8 @@ A premium full-stack financial management platform with real-time interest calcu
 
 ### Backend
 - **Express.js** with TypeScript
-- **In-memory storage** (production-ready with optional PostgreSQL)
+- **PostgreSQL** with Drizzle ORM for persistent data storage
+- **Neon Serverless** for database hosting
 - **JWT** for authentication
 - **BCrypt** for password hashing
 - **Zod** for validation
@@ -99,7 +100,7 @@ A premium full-stack financial management platform with real-time interest calcu
 
    The application will start on [http://localhost:5000](http://localhost:5000)
 
-That's it! No database setup, no environment configuration needed. Everything works out of the box.
+That's it! The application will automatically create and seed a PostgreSQL database with demo data on first run.
 
 ## Demo Credentials
 
@@ -249,14 +250,27 @@ The application is designed to be deployed easily:
    - Ensure Node.js 20+ is available
    - Run \`npm run build\` and serve the dist folder
 
-## Database Migration (Optional)
+## Database Management
 
-While the application works perfectly with in-memory storage, you can migrate to PostgreSQL for production:
+The application uses PostgreSQL for data persistence. The database is automatically seeded with demo data on first run.
 
-1. Create a PostgreSQL database
-2. Update \`drizzle.config.ts\` with database credentials
-3. Run migrations: \`npx drizzle-kit push\`
-4. Update storage to use database instead of in-memory
+### Database Schema Management
+
+To update the database schema after modifying \`shared/schema.ts\`:
+
+\`\`\`bash
+npm run db:push
+\`\`\`
+
+If you encounter data-loss warnings, use:
+
+\`\`\`bash
+npm run db:push --force
+\`\`\`
+
+### Database Tools
+
+View and manage your database directly in the Replit interface using the Database tab.
 
 ## Email Templates
 

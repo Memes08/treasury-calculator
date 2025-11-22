@@ -236,6 +236,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/interest/daily", authenticateToken, async (req: AuthRequest, res: Response) => {
     try {
+      // Admin sees all logs, users see only their own
+      if (req.user!.role === "admin") {
+        const logs = await storage.getDailyInterestLogs();
+        return res.json(logs);
+      }
+      
       const account = await storage.getAccountByUserId(req.user!.id);
       if (!account) {
         return res.json([]);
