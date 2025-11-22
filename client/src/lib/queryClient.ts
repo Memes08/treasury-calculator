@@ -48,15 +48,31 @@ export async function apiRequest<T = any>(
   }
 }
 
-async function defaultQueryFn({ queryKey }: { queryKey: any[] }): Promise<any> {
-  const [url, params] = queryKey;
-  
-  if (typeof url !== "string") {
+async function defaultQueryFn({ queryKey }: { queryKey: readonly unknown[] }): Promise<any> {
+  if (queryKey.length === 0 || typeof queryKey[0] !== "string") {
     throw new Error("Query key must start with a string URL");
   }
 
-  let finalUrl = url;
-  if (params && typeof params === "object") {
+  // Build URL from path segments (string and non-object elements)
+  const pathSegments: string[] = [];
+  let params: Record<string, any> | null = null;
+
+  for (const segment of queryKey) {
+    if (typeof segment === "string") {
+      pathSegments.push(segment);
+    } else if (typeof segment === "object" && segment !== null) {
+      // Object assumed to be query params
+      params = segment;
+      break;
+    } else if (segment !== undefined && segment !== null) {
+      // Numbers, booleans, etc. become part of the path
+      pathSegments.push(String(segment));
+    }
+  }
+
+  let finalUrl = pathSegments.join("/");
+
+  if (params) {
     const searchParams = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
@@ -65,7 +81,7 @@ async function defaultQueryFn({ queryKey }: { queryKey: any[] }): Promise<any> {
     });
     const queryString = searchParams.toString();
     if (queryString) {
-      finalUrl = `${url}?${queryString}`;
+      finalUrl = `${finalUrl}?${queryString}`;
     }
   }
 

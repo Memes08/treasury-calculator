@@ -406,7 +406,7 @@ export default function AccountDetails() {
                         filteredTransactions.map((txn) => (
                           <TableRow key={txn.id} className="hover-elevate" data-testid={`row-transaction-${txn.id}`}>
                             <TableCell className="font-mono text-sm">
-                              {format(new Date(txn.date), "MMM dd, yyyy HH:mm")}
+                              {txn.date ? format(new Date(txn.date), "MMM dd, yyyy HH:mm") : "N/A"}
                             </TableCell>
                             <TableCell data-testid={`text-description-${txn.id}`}>{txn.description}</TableCell>
                             <TableCell>
